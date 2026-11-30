@@ -1,0 +1,30 @@
+# tf_partitions
+# job-bookmark-disable: with bookmarks enabled a re-run reads only new source files.
+
+tf_partitions_dag:
+  description: Migrated Informatica workflow tf_partitions
+  schedule: null
+  catchup: false
+  max_active_runs: 1
+  tags:
+  - glue
+  - informatica-migration
+  default_args:
+    owner: data-engineering
+    start_date: '2026-10-01'
+    retries: 0
+    retry_delay_sec: 300
+    execution_timeout_secs: 3600
+    aws_conn_id: aws_default
+    region_name: us-east-1
+    wait_for_completion: true
+    job_poll_interval: 15
+    stop_job_run_on_kill: true
+    script_args:
+      --job-bookmark-option: job-bookmark-disable
+      --param_file: s3://my-glue-bucket/param-files/mt_partition.param
+  tasks:
+    m_partition:
+      operator: airflow.providers.amazon.aws.operators.glue.GlueJobOperator
+      job_name: tf_partitions_m_partition
+      script_location: s3://my-glue-bucket/glue-scripts/m_partition.py

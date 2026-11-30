@@ -1,0 +1,32 @@
+job:
+  name: m_partition
+
+spark:
+  app_name: m_partition
+
+  conf:
+    spark.sql.shuffle.partitions: "20"
+    spark.sql.adaptive.enabled: "true"
+    spark.sql.adaptive.coalescePartitions.enabled: "true"
+    spark.serializer: "org.apache.spark.serializer.KryoSerializer"
+
+  log_level: WARN
+
+logging:
+  provider: stdlib
+  level: INFO
+  format: json
+
+# Environment-specific values, read in job.py as self.config["env"]["<KEY>"].
+# Replace every REPLACE_WITH_ value before deploying. SNOWFLAKE_CONNECTION_* values are AWS Glue Connection names.
+# Each key's comment names what it stands for in the Informatica export: a variable ($$name kind - where it is used),
+# a connection, or a node property. A variable's value is its declared default (substituted into SQL/expressions as
+# text, so a quoted default keeps its quotes) or REPLACE_WITH_ when it has none; any other value was read from the export.
+env:
+  BD: "REPLACE_WITH_BD"  # $$bd mapping_parameter - used in Source (filterValue)
+  JDBC_URL_POSTGRES_IICS: "REPLACE_WITH_JDBC_URL_POSTGRES_IICS"  # JDBC URL of IICS connection postgres_iics (hostName/port/database)
+  JDBC_USER_POSTGRES_IICS: "dev_user"  # user name of IICS connection postgres_iics
+  SRC_SOURCE_TABLE: "src_partition"  # Source table name
+  SRC_SOURCE_SCHEMA: "iics"  # Source schema (search_path of connection postgres_iics)
+  TGT_TARGET_TABLE: "partition_tgt"  # Target table name
+  TGT_TARGET_SCHEMA: "iics"  # Target schema (search_path of connection postgres_iics)
