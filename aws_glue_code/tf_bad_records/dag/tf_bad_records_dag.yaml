@@ -1,0 +1,29 @@
+# tf_bad_records
+# job-bookmark-disable: with bookmarks enabled a re-run reads only new source files.
+
+tf_bad_records_dag:
+  description: Migrated Informatica workflow tf_bad_records
+  schedule: null
+  catchup: false
+  max_active_runs: 1
+  tags:
+  - glue
+  - informatica-migration
+  default_args:
+    owner: data-engineering
+    start_date: '2026-10-01'
+    retries: 0
+    retry_delay_sec: 300
+    execution_timeout_secs: 3600
+    aws_conn_id: aws_default
+    region_name: us-east-1
+    wait_for_completion: true
+    job_poll_interval: 15
+    stop_job_run_on_kill: true
+    script_args:
+      --job-bookmark-option: job-bookmark-disable
+  tasks:
+    m_bad_records:
+      operator: airflow.providers.amazon.aws.operators.glue.GlueJobOperator
+      job_name: tf_bad_records_m_bad_records
+      script_location: s3://my-glue-bucket/glue-scripts/m_bad_records.py
