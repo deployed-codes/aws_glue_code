@@ -1,0 +1,30 @@
+job:
+  name: Mapping_rename_drop_example
+
+spark:
+  app_name: Mapping_rename_drop_example
+
+  conf:
+    spark.sql.shuffle.partitions: "20"
+    spark.sql.adaptive.enabled: "true"
+    spark.sql.adaptive.coalescePartitions.enabled: "true"
+    spark.serializer: "org.apache.spark.serializer.KryoSerializer"
+
+  log_level: WARN
+
+logging:
+  provider: stdlib
+  level: INFO
+  format: json
+
+# Environment-specific values, read in job.py as self.config["env"]["<KEY>"].
+# Replace every REPLACE_WITH_ value before deploying. SNOWFLAKE_CONNECTION_* values are AWS Glue Connection names.
+# A value that is not REPLACE_WITH_ and is not a bucket/database is an Informatica variable's declared default
+# (substituted into SQL/expressions as text, so a quoted default keeps its quotes) - override it per run.
+env:
+  S3_OUTPUT_BUCKET: "REPLACE_WITH_S3_OUTPUT_BUCKET"
+  GLUE_DATABASE: "REPLACE_WITH_GLUE_DATABASE"
+  SRC_SOURCE_FILE_DIR: "C:\\Users\\KrishnaChaitanyaSree\\Desktop\\Farmers\\informatica"
+  SRC_SOURCE_FILE_FILE_NAME: "emp_1.txt"
+  TGT_TARGET_DIR: "C:\\Users\\KrishnaChaitanyaSree\\Desktop\\Farmers\\informatica"
+  TGT_TARGET_FILE_NAME: "reame_file.txt"
