@@ -19,12 +19,11 @@ logging:
 
 # Environment-specific values, read in job.py as self.config["env"]["<KEY>"].
 # Replace every REPLACE_WITH_ value before deploying. SNOWFLAKE_CONNECTION_* values are AWS Glue Connection names.
-# A value that is not REPLACE_WITH_ and is not a bucket/database is an Informatica variable's declared default
-# (substituted into SQL/expressions as text, so a quoted default keeps its quotes) - override it per run.
+# Each key's comment names what it stands for in the Informatica export: a variable ($$name kind - where it is used),
+# a connection, or a node property. A variable's value is its declared default (substituted into SQL/expressions as
+# text, so a quoted default keeps its quotes) or REPLACE_WITH_ when it has none; any other value was read from the export.
 env:
-  S3_OUTPUT_BUCKET: "REPLACE_WITH_S3_OUTPUT_BUCKET"
-  GLUE_DATABASE: "REPLACE_WITH_GLUE_DATABASE"
-  SRC_SOURCE_FILE_DIR: "C:\\Users\\KrishnaChaitanyaSree\\Desktop\\Farmers\\informatica"
-  SRC_SOURCE_FILE_FILE_NAME: "emp_1.txt"
-  TGT_TARGET_DIR: "C:\\Users\\KrishnaChaitanyaSree\\Desktop\\Farmers\\informatica"
-  TGT_TARGET_FILE_NAME: "reame_file.txt"
+  SRC_SOURCE_FILE_DIR: "C:\\Users\\KrishnaChaitanyaSree\\Desktop\\Farmers\\informatica"  # Source_file file directory
+  SRC_SOURCE_FILE_FILE_NAME: "emp_1.txt"  # Source_file file name: value from session_properties.Source filename (not data_adapter: emp.txt)
+  TGT_TARGET_DIR: "C:\\Users\\KrishnaChaitanyaSree\\Desktop\\Farmers\\informatica"  # Target file directory
+  TGT_TARGET_FILE_NAME: "reame_file.txt"  # Target file name: value from session_properties.Output filename (not data_adapter: rename_templte.txt)
